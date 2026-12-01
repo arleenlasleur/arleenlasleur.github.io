@@ -38,7 +38,7 @@ table.imgdesctwo td,table.imgdesctwo img{width:45vw;padding: 0 0.4vw;text-align:
 
 <p>This document is better seen in 1920x1080 @ 96dpi on at least 70ppi screen.</p>
 
-<h2>FYI: AreaHoloMapTmp class in main classes dir contains failed UnrealEd TCP acceptor experiment. Use scitools\mapbak\AreaHoloMap.uc instead. Also there are stored sample dataprovider classes for UPAK.</h2>
+<h2>FYI: AreaHoloMapTmp class in main classes dir contains failed UnrealE8d TCP acceptor experiment. Use scitools\mapbak\AreaHoloMap.uc instead. Also there are stored sample dataprovider classes for UPAK.</h2>
 
 <h2>Intro.</h2>
 
@@ -837,7 +837,8 @@ and point camera on it.</p>
 adjust dots density of it. Dots are generated on each areamap engage call and are transient, to reduce mem commit. Source of
 max 64 limitation: 256x64 = 16384. That's max static addressable array in u227. 256 is max 256 reactable movers. I set this
 as future plan for complex levels - really Foundry, quite mover-rich level, uses 24.<br>
-Dont add reactors for breakable windows etc, that's hard and useless.</p>
+Don't add reactors for breakable windows etc, that's hard and useless.<br>
+The absolute maximum of total movers in level is 1024.</p>
 </li>
 <li><u>SnapBy</u> - angle snap threshold</li>
 </ul>
@@ -859,7 +860,7 @@ Dont add reactors for breakable windows etc, that's hard and useless.</p>
 
 <ul>
 <li><u>CallAutoDetect</u> - autocenters reactor in the doorway and attempts to trace it's bounds.</li>
-<li><u>CallAutoDetectNocenter</u> - does same, but autocentering ocurrs after bounds trace insteaf of before of it.<br>
+<li><u>CallAutoDetectNocenter</u> - does same, but autocentering ocurrs after bounds trace instead of before of it.<br>
  This provide more control/precision when using autodetect. I entered width/height manual almost never.</li>
 </ul>
 
@@ -912,7 +913,7 @@ auto-become open on the event.</p>
 <p>It will auto destroy itself. There in log will be printed your reactors data, copy it from there and paste into corresponging
 UC file. If align is debugged already, all of them will be correct. Remove excessive leading <b class="cmd">AR_ent:</b> prefixes.</p>
 
-<p>ReactorData format is, colon-separated:</p>
+<p>ReactorData format is, semicolon-separated:</p>
 
 <ul>
 <li>Tracked mover name, without "MyLevel." prefix</li>
@@ -1009,7 +1010,19 @@ max processed PathNodes, it's max total nodes.</p>
 These layers are off first array[16384] limit, so their dots are count in another array. Just remember - overwhelming render
 with drawcalls is not good for FPS, so keep things simple. This layer will require separate BSP-like pass, and may be rendered
 in different color. This is 100% optional and serve as pure deco. However, this may work as player attention control instrument.
-</p>
+<s>Do at your own risk</s> I personally think this thing is not so necessary.</p>
+
+<h2>Secondary layer caveats:</h1>
+
+<ul>
+<li>you will need multiple pass1 variants of code (maybe some <b class="cmd">for</b> or <b class="cmd">while</b>)</li>
+</ul>
+
+<ul>
+<li>you will need multiple <b class="cmd">LevelOffset</b> align vectors,</li>
+</ul>
+
+<p>because these layers <u>WILL</u> have different meshes polygonal data and thus different pivot coords.</p>
 
 
 
